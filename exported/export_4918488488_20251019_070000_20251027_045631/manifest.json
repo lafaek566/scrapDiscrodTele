@@ -1,0 +1,26 @@
+{
+  "export_meta": {
+    "export_id": "export_1761440243",
+    "platform": "telegram",
+    "space_id": "4918488488",
+    "space_name": "can network imigran",
+    "sub_group_id": "4918488488",
+    "sub_group_name": "can network imigran",
+    "topic_or_subgroup_name": "can network imigran",
+    "start_date": "2025-10-19 00:00:00",
+    "end_date": "2025-10-26 21:56:31",
+    "generated_at": "2025-10-26T07:57:23.905065Z",
+    "total_messages": 0,
+    "live_mtproto": true
+  },
+  "files": [
+    "exported/export_4918488488_20251019_070000_20251027_045631/export_4918488488_20251019_070000_20251027_045631.csv",
+    "exported/export_4918488488_20251019_070000_20251027_045631/export_4918488488_20251019_070000_20251027_045631.html",
+    "exported/export_4918488488_20251019_070000_20251027_045631.zip"
+  ],
+  "media_index": {},
+  "validation_status": {
+    "ok": true,
+    "errors": []
+  }
+}

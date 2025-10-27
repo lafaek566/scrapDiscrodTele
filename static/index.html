@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Export Chat Tool</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 24px;
+      }
+      label {
+        display: block;
+        margin-top: 12px;
+      }
+      select,
+      input {
+        width: 100%;
+        padding: 8px;
+      }
+      .row {
+        max-width: 720px;
+      }
+      #log {
+        white-space: pre-wrap;
+        background: #f7f7f7;
+        padding: 8px;
+        margin-top: 12px;
+        border: 1px solid #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <h2>Export Chat Tool (Local)</h2>
+      <label
+        >Platform
+        <select id="platform">
+          <option value="telegram">Telegram</option>
+          <option value="discord">Discord</option>
+        </select>
+      </label>
+
+      <label
+        >Group / Space
+        <div style="display: flex; gap: 8px; align-items: center">
+          <select id="space"></select>
+          <button id="refresh_spaces" title="Refresh spaces from server">
+            Refresh
+          </button>
+          <button id="force_mtproto_btn" title="Force MTProto scan">
+            Force MTProto
+          </button>
+          <small id="spaces_updated" style="color: #666; margin-left: 6px"
+            >last: --</small
+          >
+        </div>
+      </label>
+
+      <label
+        >Sub-Group / Topic
+        <select id="subgroup"></select>
+      </label>
+
+      <label
+        >Start Date (YYYY-MM-DD HH:MM:SS)
+        <input id="start" placeholder="2025-10-20 00:00:00" />
+      </label>
+      <label>
+        Auto range
+        <select id="auto_range">
+          <option value="">-- choose --</option>
+          <option value="24h">Last 24 hours</option>
+          <option value="7d" selected>Last 7 days</option>
+          <option value="30d">Last 30 days</option>
+          <option value="this_month">This month</option>
+          <option value="all">All time (leave empty)</option>
+        </select>
+      </label>
+      <label
+        >End Date (YYYY-MM-DD HH:MM:SS)
+        <input id="end" placeholder="2025-10-21 12:00:00" />
+      </label>
+
+      <label
+        >Formats <input type="checkbox" id="fmt_csv" checked /> CSV
+        <input type="checkbox" id="fmt_html" /> HTML
+      </label>
+
+      <label>
+        <input type="checkbox" id="force_mtproto" /> Use full-history (MTProto)
+      </label>
+
+      <button id="export">Export Chat</button>
+      <div
+        id="form_warn"
+        style="color: #a00; margin-top: 8px; display: block"
+      ></div>
+
+      <div id="log">Status: idle</div>
+    </div>
+
+    <script>
+      async function loadSpaces(force = false) {
+        const p = document.getElementById("platform").value;
+        const url = "/api/spaces" + (force ? "?force_mtproto=1" : "");
+        const res = await fetch(url);
+        const data = await res.json();
+        const spaces = data[p] || [];
+        const spaceEl = document.getElementById("space");
+        spaceEl.innerHTML = "";
+        for (const s of spaces) {
+          const opt = document.createElement("option");
+          opt.value = s.subgroups[0]?.id || "";
+          opt.text = s.space_name;
+          opt.dataset.raw = JSON.stringify(s);
+          spaceEl.appendChild(opt);
+        }
+        populateSubgroups();
+      }
+
+      function populateSubgroups() {
+        const spaceEl = document.getElementById("space");
+        const sel = spaceEl.options[spaceEl.selectedIndex];
+        const raw = sel ? JSON.parse(sel.dataset.raw) : null;
+        const sg = document.getElementById("subgroup");
+        sg.innerHTML = "";
+        if (!raw) return;
+        for (const s of raw.subgroups) {
+          const o = document.createElement("option");
+          o.value = s.id;
+          o.text = s.name;
+          sg.appendChild(o);
+        }
+      }
+
+      document
+        .getElementById("platform")
+        .addEventListener("change", loadSpaces);
+      document
+        .getElementById("space")
+        .addEventListener("change", populateSubgroups);
+
+      // Auto-poll /api/spaces every 30 seconds so the UI reflects newly-joined groups
+      let lastSpacesJson = "";
+      async function pollSpaces() {
+        try {
+          const p = document.getElementById("platform").value;
+          const res = await fetch("/api/spaces");
+          if (!res.ok) return;
+          const data = await res.json();
+          const spaces = data[p] || [];
+          const sjson = JSON.stringify(spaces);
+          if (sjson !== lastSpacesJson) {
+            lastSpacesJson = sjson;
+            // preserve current selections if possible
+            const prevSpaceVal = document.getElementById("space").value;
+            const prevSubVal = document.getElementById("subgroup").value;
+            // replace options
+            const spaceEl = document.getElementById("space");
+            spaceEl.innerHTML = "";
+            for (const s of spaces) {
+              const opt = document.createElement("option");
+              opt.value = s.subgroups[0]?.id || "";
+              opt.text = s.space_name;
+              opt.dataset.raw = JSON.stringify(s);
+              spaceEl.appendChild(opt);
+            }
+            // try to restore previous selection if still present
+            try {
+              document.getElementById("space").value = prevSpaceVal;
+            } catch (e) {}
+            populateSubgroups();
+            try {
+              document.getElementById("subgroup").value = prevSubVal;
+            } catch (e) {}
+            validateForm();
+          }
+          // update timestamp
+          const su = document.getElementById("spaces_updated");
+          if (su) su.textContent = "last: " + new Date().toLocaleTimeString();
+        } catch (e) {
+          // ignore polling errors
+        }
+      }
+
+      document
+        .getElementById("refresh_spaces")
+        .addEventListener("click", async (e) => {
+          e.preventDefault();
+          await loadSpaces(false);
+        });
+      document
+        .getElementById("force_mtproto_btn")
+        .addEventListener("click", async (e) => {
+          e.preventDefault();
+          // Force the server to run an MTProto probe and return live dialogs
+          await loadSpaces(true);
+        });
+
+      // start polling after initial load
+      setTimeout(() => {
+        pollSpaces();
+      }, 1000);
+      setInterval(pollSpaces, 30 * 1000);
+
+      function validateForm() {
+        const btn = document.getElementById("export");
+        const warn = document.getElementById("form_warn");
+        const spaceVal = document.getElementById("space").value;
+        const subgroup = document.getElementById("subgroup").value;
+        // allow export when either a subgroup is chosen or a space is chosen
+        // (some spaces may not have subgroups listed; in that case we export by space)
+        if ((!spaceVal || spaceVal === "") && (!subgroup || subgroup === "")) {
+          warn.textContent =
+            "Pilih Group atau Sub-Group sebelum melakukan export.";
+          btn.disabled = true;
+          return false;
+        }
+        warn.textContent = "";
+        btn.disabled = false;
+        return true;
+      }
+
+      document
+        .getElementById("subgroup")
+        .addEventListener("change", validateForm);
+      document.getElementById("space").addEventListener("change", validateForm);
+      document.getElementById("platform").addEventListener("change", () => {
+        loadSpaces();
+        validateForm();
+      });
+
+      document.getElementById("export").addEventListener("click", async () => {
+        // final pre-check
+        if (!validateForm()) {
+          const log = document.getElementById("log");
+          log.textContent += `\n[${new Date().toISOString()}] Export cancelled: missing required fields.`;
+          return;
+        }
+        const platform = document.getElementById("platform").value;
+        // If a subgroup is selected prefer that; otherwise fall back to the
+        // selected space value (which is the space's chat id). This allows
+        // exporting the whole group when no subgroup/topic is chosen.
+        let subgroup_id = document.getElementById("subgroup").value;
+        if (!subgroup_id || subgroup_id === "") {
+          subgroup_id = document.getElementById("space").value;
+        }
+        const start_date = document.getElementById("start").value;
+        const end_date = document.getElementById("end").value;
+        const formats = [];
+        if (document.getElementById("fmt_csv").checked) formats.push("csv");
+        if (document.getElementById("fmt_html").checked) formats.push("html");
+        const force_mtproto = document.getElementById("force_mtproto").checked;
+        const log = document.getElementById("log");
+        log.textContent = `[${new Date().toISOString()}] Status: Sending export request...`;
+        const res = await fetch("/api/export", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            platform,
+            subgroup_id,
+            start_date,
+            end_date,
+            formats,
+            force_mtproto,
+          }),
+        });
+        const j = await res.json();
+        if (j.ok) {
+          const meta = j.export_meta || {};
+          log.textContent +=
+            `\n[${new Date().toISOString()}] Selesai: files created:\n` +
+            j.files.join("\n");
+          log.textContent += `\nServer-used start_date: ${
+            meta.start_date || "<empty>"
+          }`;
+          log.textContent += `\nServer-used end_date: ${
+            meta.end_date || "<empty>"
+          }`;
+          log.textContent += `\nSpace: ${meta.space_name || ""} | SubGroup: ${
+            meta.sub_group_name || ""
+          } | total_messages: ${meta.total_messages || 0}`;
+          // If the export produced zero messages, don't auto-download —
+          // show the user a clear message and a visible link instead.
+          if ((meta.total_messages || 0) === 0) {
+            log.textContent += `\n[${new Date().toISOString()}] Export selesai tetapi kosong (total_messages=0). Periksa pilihan Sub-Group / Rentang tanggal dan coba lagi.`;
+            // show visible fallback link to allow manual inspection/download if desired
+            let a = document.getElementById("download_link");
+            if (!a) {
+              a = document.createElement("a");
+              a.id = "download_link";
+              a.textContent =
+                "Download ZIP (export kosong — klik untuk inspeksi)";
+              a.target = "_blank";
+              a.style.display = "block";
+              a.style.marginTop = "8px";
+              document.getElementById("log").appendChild(a);
+            }
+            a.href = j.download_url || "#";
+          }
+
+          if (j.download_url) {
+            if (j.download_url) {
+              // Prefer to check the URL first, then auto-download. If HEAD fails,
+              // provide a visible fallback link the user can click.
+              (async () => {
+                const dl = encodeURI(j.download_url);
+                try {
+                  const head = await fetch(dl, { method: "HEAD" });
+                  if (head.ok) {
+                    // Use fetch -> blob -> objectURL to reliably trigger browser download
+                    try {
+                      const got = await fetch(dl);
+                      if (!got.ok) throw new Error("download request failed");
+                      const blob = await got.blob();
+                      // try to obtain a filename from Content-Disposition header
+                      let filename = "";
+                      const cd = got.headers.get("content-disposition");
+                      if (cd) {
+                        const m = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(
+                          cd
+                        );
+                        if (m && m[1]) filename = decodeURIComponent(m[1]);
+                      }
+                      if (!filename) {
+                        // fallback to last segment of the URL
+                        const parts = dl.split("/");
+                        filename = parts[parts.length - 1] || "export.zip";
+                      }
+                      const url = window.URL.createObjectURL(blob);
+                      const a = document.createElement("a");
+                      a.style.display = "none";
+                      a.href = url;
+                      a.download = filename;
+                      document.body.appendChild(a);
+                      a.click();
+                      setTimeout(() => {
+                        window.URL.revokeObjectURL(url);
+                        a.remove();
+                      }, 15000);
+                      log.textContent += `\n[${new Date().toISOString()}] ZIP download started: ${dl}`;
+                      return;
+                    } catch (e) {
+                      console.warn(
+                        "blob-download failed, will show fallback link",
+                        e
+                      );
+                    }
+                  }
+                  // not ok -> fallthrough to show link
+                } catch (e) {
+                  // network/fetch failed; show fallback link below
+                  console.warn("HEAD check failed", e);
+                }
+
+                // visible fallback link
+                let a = document.getElementById("download_link");
+                if (!a) {
+                  a = document.createElement("a");
+                  a.id = "download_link";
+                  a.textContent =
+                    "Download ZIP (click if auto-download failed)";
+                  a.target = "_blank";
+                  a.style.display = "block";
+                  a.style.marginTop = "8px";
+                  document.getElementById("log").appendChild(a);
+                }
+                a.href = j.download_url;
+                log.textContent += `\n[${new Date().toISOString()}] Download link available: ${
+                  j.download_url
+                }`;
+              })();
+            }
+          }
+        } else {
+          log.textContent +=
+            `\n[${new Date().toISOString()}] Error: ` + (j.error || "unknown");
+        }
+      });
+
+      function pad(n) {
+        return n < 10 ? "0" + n : "" + n;
+      }
+      function fmt(dt) {
+        return (
+          dt.getFullYear() +
+          "-" +
+          pad(dt.getMonth() + 1) +
+          "-" +
+          pad(dt.getDate()) +
+          " " +
+          pad(dt.getHours()) +
+          ":" +
+          pad(dt.getMinutes()) +
+          ":" +
+          pad(dt.getSeconds())
+        );
+      }
+      function jakartaNow() {
+        return new Date(Date.now() + 7 * 3600 * 1000);
+      }
+      function applyAutoRange(range) {
+        const startEl = document.getElementById("start");
+        const endEl = document.getElementById("end");
+        if (!range || range === "") return;
+        if (range === "all") {
+          startEl.value = "";
+          endEl.value = "";
+          return;
+        }
+        const now = jakartaNow();
+        let delta = 0;
+        if (range === "24h") delta = 24 * 3600 * 1000;
+        if (range === "7d") delta = 7 * 24 * 3600 * 1000;
+        if (range === "30d") delta = 30 * 24 * 3600 * 1000;
+        const start = new Date(now.getTime() - delta);
+        start.setHours(0, 0, 0, 0);
+        endEl.value = fmt(now);
+        startEl.value = fmt(start);
+      }
+
+      document
+        .getElementById("auto_range")
+        .addEventListener("change", (e) => applyAutoRange(e.target.value));
+
+      // initial load
+      loadSpaces();
+      try {
+        applyAutoRange(document.getElementById("auto_range").value);
+      } catch (e) {}
+    </script>
+  </body>
+</html>

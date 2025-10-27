@@ -1,0 +1,158 @@
+auto_telethon_probe_result: ok=True count=20 error=None
+auto_telethon_probe_sample: [('777000', '777000'), ('6507380750', 'adhitpu'), ('1675517835', 'Shopping w/ Afira ✨♥️ Chat'), ('7975193628', '7975193628'), ('1283100993', '[EnigmaCamp] Ready For Industry')]
+EXPORT: id=export_1761431679 platform=telegram subgroup=1283100993 start=2025-10-25 07:00:00 end=2025-10-27 02:34:37 force_mtproto=True
+adapter=TelegramAdapter raw_messages=0 normalized_messages=0
+adapter.get_messages error for subgroup=1431134839314055279:1431134840018702378: can't compare offset-naive and offset-aware datetimes
+auto_telethon_probe_result: ok=True count=20 error=None
+auto_telethon_probe_sample: [('777000', '777000'), ('6507380750', 'adhitpu'), ('1675517835', 'Shopping w/ Afira ✨♥️ Chat'), ('7975193628', '7975193628'), ('1283100993', '[EnigmaCamp] Ready For Industry')]
+EXPORT: id=export_1761432424 platform=discord subgroup=1431134839314055279:1431134840018702378 start=2025-10-19 07:00:00 end=2025-10-27 02:45:59 force_mtproto=False
+adapter=DiscordAdapter raw_messages=0 normalized_messages=0
+EXPORT: id=export_1761433497 platform=telegram subgroup=1675517835 start=2025-10-25 07:00:00 end=2025-10-27 03:04:54 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+EXPORT: id=export_1761433561 platform=telegram subgroup=1283100993 start=2025-10-25 07:00:00 end=2025-10-27 03:05:51 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+EXPORT: id=export_1761433660 platform=telegram subgroup=1283100993 start=2025-10-19 07:00:00 end=2025-10-27 03:07:27 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+EXPORT: id=export_1761433899 platform=telegram subgroup=1178572039 start=2025-10-19 07:00:00 end=2025-10-27 03:11:25 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+EXPORT: id=export_1761434062 platform=telegram subgroup=1283100993 start=2024-01-01 07:00:00 end=2025-10-26 07:00:00 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+EXPORT: id=export_1761434248 platform=telegram subgroup=777000 start=2025-10-25 07:00:00 end=2025-10-27 03:17:27 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+EXPORT: id=export_1761434495 platform=telegram subgroup=1283100993 start=2024-01-01 07:00:00 end=2025-10-26 07:00:00 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+direct_telethon_fetch_exception: database is locked
+direct_telethon_fetch_result_empty for subgroup=1283100993 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761435469 platform=telegram subgroup=1283100993 start=2025-10-25 07:00:00 end=2025-10-27 03:37:41 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+direct_telethon_fetch_exception: database is locked
+direct_telethon_fetch_result_empty for subgroup=1283100993 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761435622 platform=telegram subgroup=1283100993 start=2025-10-25 07:00:00 end=2025-10-27 03:40:14 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+direct_telethon_fetch_exception: database is locked
+direct_telethon_fetch_result_empty for subgroup=1283100993 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761435677 platform=telegram subgroup=1283100993 start=2025-10-25 07:00:00 end=2025-10-27 03:37:41 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+direct_telethon_fetch_exception: database is locked
+direct_telethon_fetch_result_empty for subgroup=1675517835 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761435750 platform=telegram subgroup=1675517835 start=2025-10-25 07:00:00 end=2025-10-27 03:42:22 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+direct_telethon_fetch_result_count=1 for subgroup=6507380750 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761436344 platform=telegram subgroup=6507380750 start=2025-10-25 07:00:00 end=2025-10-27 03:52:22 force_mtproto=False
+adapter=TelegramMockAdapter raw_messages=1 normalized_messages=1
+direct_telethon_fetch_result_empty for subgroup=7975193628 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761436417 platform=telegram subgroup=7975193628 start=2025-10-25 07:00:00 end=2025-10-27 03:52:22 force_mtproto=False
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+direct_telethon_fetch_result_empty for subgroup=7467935418 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761436465 platform=telegram subgroup=7467935418 start=2025-10-25 07:00:00 end=2025-10-27 03:52:22 force_mtproto=False
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+direct_telethon_fetch_result_empty for subgroup=1334906654 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761436507 platform=telegram subgroup=1334906654 start=2025-10-19 07:00:00 end=2025-10-27 03:54:56 force_mtproto=False
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+direct_telethon_fetch_result_count=1 for subgroup=6507380750 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761436549 platform=telegram subgroup=6507380750 start=2025-10-19 07:00:00 end=2025-10-27 03:54:56 force_mtproto=False
+adapter=TelegramMockAdapter raw_messages=1 normalized_messages=1
+direct_telethon_fetch_result_empty for subgroup=1251492620 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761436579 platform=telegram subgroup=1251492620 start=2025-10-19 07:00:00 end=2025-10-27 03:54:56 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+direct_telethon_fetch_result_empty for subgroup=6238280919 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761436744 platform=telegram subgroup=6238280919 start=2025-10-19 07:00:00 end=2025-10-27 03:58:38 force_mtproto=False
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+direct_telethon_fetch_result_count=3 for subgroup=777000 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761437012 platform=telegram subgroup=777000 start=2025-10-25 07:00:00 end=2025-10-27 04:03:27 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+probe_telethon: ok=True count=10 err=None
+telethon_worker_started session=telegram_mtproto_session_server
+telethon_worker_started session=telegram_mtproto_session_server_server
+telethon_worker_started session=telegram_mtproto_session_server
+telethon_worker_started session=telegram_mtproto_session_server
+telethon_worker_started session=telegram_mtproto_session_server_server
+direct_telethon_fetch_result_count=1 for subgroup=6507380750 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761437830 platform=telegram subgroup=6507380750 start=2025-10-19 07:00:00 end=2025-10-27 04:17:01 force_mtproto=False
+adapter=TelegramMockAdapter raw_messages=1 normalized_messages=1
+probe_telethon: ok=True count=20 err=None
+telethon_worker_started session=telegram_mtproto_session_server_server
+telethon_worker_started session=telegram_mtproto_session_server_server
+telethon_worker_fetch_exception: 
+telethon_worker_fetch_exception: 
+direct_telethon_fetch_exception: database is locked
+direct_telethon_fetch_exception: database is locked
+direct_telethon_fetch_exception: database is locked
+direct_telethon_fetch_exception: database is locked
+direct_telethon_fetch_result_empty for subgroup=777000 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761438692 platform=telegram subgroup=777000 start=2025-10-25 07:00:00 end=2025-10-27 04:30:30 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+telethon_worker_fetch_exception: 
+direct_telethon_fetch_exception: database is locked
+direct_telethon_fetch_exception: database is locked
+direct_telethon_fetch_exception: database is locked
+direct_telethon_fetch_exception: database is locked
+direct_telethon_fetch_result_empty for subgroup=1283100993 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761438758 platform=telegram subgroup=1283100993 start=2025-10-19 14:00:00 end=2025-10-27 14:00:00 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+telethon_worker_started session=telegram_mtproto_session_server_server
+telethon_worker_fetch_exception: 
+telethon_worker_fetch_exception: 
+telethon_worker_started session=telegram_mtproto_session_server_server
+telethon_worker_fetch_exception: 
+telethon_worker_started session=telegram_mtproto_session_server_server_6322_1761439278
+telethon_worker_started session=telegram_mtproto_session_server_server_6359_1761439287
+telethon_worker_fetch_exception: 
+telethon_worker_started session=telegram_mtproto_session_server_server_6481_1761439322
+telethon_worker_started session=telegram_mtproto_session_server_server_6634_1761439382
+telethon_worker_fetch_exception: 
+direct_telethon_fetch_result_count=1 for subgroup=8405343736 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761439810 platform=telegram subgroup=8405343736 start=2025-10-19 07:00:00 end=2025-10-27 04:49:57 force_mtproto=False
+adapter=TelegramMockAdapter raw_messages=1 normalized_messages=1
+telethon_worker_started session=telegram_mtproto_session_server_server_12732_1761439819
+telethon_worker_started session=telegram_mtproto_session_server_server_12844_1761439860
+telethon_worker_started session=telegram_mtproto_session_server_server_12889_1761439878
+telethon_worker_started session=telegram_mtproto_session_server_server_12992_1761439908
+direct_telethon_fetch_result_empty for subgroup=8339815855 using session=telegram_mtproto_tool.session
+EXPORT: id=export_1761439922 platform=telegram subgroup=8339815855 start=2025-10-19 07:00:00 end=2025-10-27 04:51:53 force_mtproto=False
+adapter=TelegramMockAdapter raw_messages=3 normalized_messages=3
+telethon_worker_started session=telegram_mtproto_session_server_server_13683_1761440179
+telethon_worker_started session=telegram_mtproto_session_server_server_13702_1761440184
+auto_telethon_probe_result: ok=True count=20 error=None
+auto_telethon_probe_sample: [('777000', '777000'), ('6507380750', 'adhitpu'), ('1675517835', 'Shopping w/ Afira ✨♥️ Chat'), ('7975193628', '7975193628'), ('1283100993', '[EnigmaCamp] Ready For Industry')]
+EXPORT: id=export_1761440208 platform=discord subgroup=1431134839314055279:1431134840018702378 start=2025-10-19 07:00:00 end=2025-10-27 04:56:31 force_mtproto=False
+adapter=DiscordAdapter raw_messages=0 normalized_messages=0
+auto_telethon_probe_result: ok=True count=20 error=None
+auto_telethon_probe_sample: [('777000', '777000'), ('6507380750', 'adhitpu'), ('1675517835', 'Shopping w/ Afira ✨♥️ Chat'), ('7975193628', '7975193628'), ('1283100993', '[EnigmaCamp] Ready For Industry')]
+EXPORT: id=export_1761440243 platform=telegram subgroup=4918488488 start=2025-10-19 07:00:00 end=2025-10-27 04:56:31 force_mtproto=True
+adapter=TelegramMockAdapter raw_messages=0 normalized_messages=0
+telethon_worker_fetch_exception: 
+telethon_worker_started session=telegram_mtproto_session_server_server_15534_1761440374
+telethon_worker_started session=telegram_mtproto_session_server_server_15599_1761440384
+telethon_worker_started session=telegram_mtproto_session_server_server_15721_1761440439
+telethon_worker_started session=telegram_mtproto_session_server_server_16299_1761440491
+telethon_worker_started session=telegram_mtproto_session_server_17023_1761440611
+telethon_worker_started session=telegram_mtproto_session_server_17023_1761440611_server_17029_1761440612
+telethon_worker_started session=telegram_mtproto_session_server_18543_1761440715
+telethon_worker_started session=telegram_mtproto_session_server_18543_1761440715_server_18551_1761440716
+telethon_worker_fetch_exception: 
+telethon_worker_started session=telegram_mtproto_session_server_18543_1761440715_server_19244_1761440795
+telethon_worker_started session=telegram_mtproto_session_server_18543_1761440715_server_19368_1761440850
+telethon_worker_fetch_exception: 
+auto_telethon_probe_result: ok=True count=20 error=None
+auto_telethon_probe_sample: [('777000', '777000'), ('6507380750', 'adhitpu'), ('1675517835', 'Shopping w/ Afira ✨♥️ Chat'), ('7975193628', '7975193628'), ('1283100993', '[EnigmaCamp] Ready For Industry')]
+EXPORT: id=export_1761441076 platform=telegram subgroup=1283100993 start=2024-01-01 07:00:00 end=2025-10-27 06:59:59 force_mtproto=True
+adapter=ServerTelethonAdapter raw_messages=0 normalized_messages=0
+auto_telethon_probe_result: ok=True count=20 error=None
+auto_telethon_probe_sample: [('777000', '777000'), ('6507380750', 'adhitpu'), ('1675517835', 'Shopping w/ Afira ✨♥️ Chat'), ('7975193628', '7975193628'), ('1283100993', '[EnigmaCamp] Ready For Industry')]
+EXPORT: id=export_1761441296 platform=telegram subgroup=7856957291 start=2025-10-19 07:00:00 end=2025-10-27 05:14:42 force_mtproto=True
+adapter=ServerTelethonAdapter raw_messages=0 normalized_messages=0
+auto_telethon_probe_result: ok=True count=20 error=None
+auto_telethon_probe_sample: [('777000', '777000'), ('6507380750', 'adhitpu'), ('1675517835', 'Shopping w/ Afira ✨♥️ Chat'), ('7975193628', '7975193628'), ('1283100993', '[EnigmaCamp] Ready For Industry')]
+EXPORT: id=export_1761441339 platform=telegram subgroup=6305919301 start=2025-10-19 07:00:00 end=2025-10-27 05:14:42 force_mtproto=True
+adapter=ServerTelethonAdapter raw_messages=0 normalized_messages=0
+EXPORT: id=export_1761441388 platform=telegram subgroup=6507380750 start=2025-10-19 07:00:00 end=2025-10-27 05:14:42 force_mtproto=True
+adapter=ServerTelethonAdapter raw_messages=1 normalized_messages=1
+EXPORT: id=export_1761441388 platform=telegram subgroup=6507380750 start=2025-10-19 07:00:00 end=2025-10-27 05:14:42 force_mtproto=True
+adapter=ServerTelethonAdapter raw_messages=1 normalized_messages=1
+telethon_worker_fetch_exception: 
+auto_telethon_probe_result: ok=True count=20 error=None
+auto_telethon_probe_sample: [('777000', '777000'), ('6507380750', 'adhitpu'), ('1675517835', 'Shopping w/ Afira ✨♥️ Chat'), ('7975193628', '7975193628'), ('1283100993', '[EnigmaCamp] Ready For Industry')]
+EXPORT: id=export_1761441425 platform=telegram subgroup=777000 start=None end=None force_mtproto=True
+adapter=ServerTelethonAdapter raw_messages=0 normalized_messages=0
+telethon_worker_fetch_exception: 

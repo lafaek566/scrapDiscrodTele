@@ -1,0 +1,33 @@
+{
+  "export_meta": {
+    "export_id": "export_1761435677",
+    "platform": "telegram",
+    "space_id": null,
+    "space_name": "",
+    "sub_group_id": "1283100993",
+    "sub_group_name": "export_1283100993",
+    "topic_or_subgroup_name": "export_1283100993",
+    "start_date": "2025-10-25 00:00:00",
+    "end_date": "2025-10-26 20:37:41",
+    "generated_at": "2025-10-26T06:41:17.930924Z",
+    "total_messages": 3
+  },
+  "files": [
+    "exported/export_1283100993_20251025_070000_20251027_033741/export_1283100993_20251025_070000_20251027_033741.csv",
+    "exported/export_1283100993_20251025_070000_20251027_033741/export_1283100993_20251025_070000_20251027_033741.html",
+    "exported/export_1283100993_20251025_070000_20251027_033741.zip"
+  ],
+  "media_index": {
+    "m_1": {
+      "original_name": "m_1.bin",
+      "downloaded_name": "m_1.bin",
+      "mime_type": "application/octet-stream",
+      "size_bytes": 13,
+      "local_path": "media/m_1.bin"
+    }
+  },
+  "validation_status": {
+    "ok": true,
+    "errors": []
+  }
+}

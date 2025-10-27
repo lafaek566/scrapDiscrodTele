@@ -1,0 +1,10 @@
+Starting export with payload: {"platform": "telegram", "subgroup_id": "-1001283100993", "start_date": "2025-10-19 00:00:00", "end_date": "2025-10-26 23:59:59", "formats": ["csv", "html"], "force_mtproto": true}
+STATUS 200
+RESPONSE JSON: {"download_url": "/exports/export_-1001283100993_20251019_070000_20251027_065959.zip", "export_id": "export_1761419369", "export_meta": {"end_date": "2025-10-26 23:59:59", "export_id": "export_1761419369", "generated_at": "2025-10-26T02:09:30.584358Z", "platform": "telegram", "space_id": "-1001283100993", "space_name": null, "start_date": "2025-10-19 00:00:00", "sub_group_id": "-1001283100993", "sub_group_name": "export_-1001283100993", "topic_or_subgroup_name": "export_-1001283100993", "total_messages": 18}, "files": ["exported/export_-1001283100993_20251019_070000_20251027_065959/export_-1001283100993_20251019_070000_20251027_065959.csv", "exported/export_-1001283100993_20251019_070000_20251027_065959/export_-1001283100993_20251019_070000_20251027_065959.html", "exported/export_-1001283100993_20251019_070000_20251027_065959.zip"], "ok": true, "validation_status": {"errors": [], "ok": true}}
+Elapsed: 2.2450220584869385 seconds
+
+Export files:
+ - exported/export_-1001283100993_20251019_070000_20251027_065959/export_-1001283100993_20251019_070000_20251027_065959.csv
+ - exported/export_-1001283100993_20251019_070000_20251027_065959/export_-1001283100993_20251019_070000_20251027_065959.html
+ - exported/export_-1001283100993_20251019_070000_20251027_065959.zip
+[2025-10-26T02:09:28.349661] EXPORT REQUEST: platform=telegram subgroup=-1001283100993 FullHistory=True

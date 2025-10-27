@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/m/Documents/project/project_accept/scrapDT/scripts/run_export_full.py", line 18, in <module>
+    from app import app
+ModuleNotFoundError: No module named 'app'

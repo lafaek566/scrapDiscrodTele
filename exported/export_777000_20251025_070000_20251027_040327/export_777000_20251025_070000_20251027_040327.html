@@ -1,0 +1,27 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Export Viewer</title>
+  <style>body{font-family:Inter,Arial,Helvetica,sans-serif;padding:18px;} .msg{border-bottom:1px solid #eee;padding:8px 0}</style>
+</head>
+<body>
+  <h1>Export Viewer</h1>
+  <div id="viewer"></div>
+  <script id="export-data" type="application/json">{"export_meta": {"export_id": "export_1761437012", "platform": "telegram", "space_id": "777000", "space_name": "777000", "sub_group_id": "777000", "sub_group_name": "777000", "topic_or_subgroup_name": "777000", "start_date": "2025-10-25 00:00:00", "end_date": "2025-10-26 21:03:27", "generated_at": "2025-10-26T07:03:32.451616Z", "total_messages": 3}, "messages": [{"message_id": "1624", "message_timestamp": "2025-10-26 07:03:32", "received_at": "2025-10-26 07:03:32", "author_id": "777000", "author_username": "", "author_display": "Telegram", "content_text": "Login code: 46824. Do not give this code to anyone, even if they say they are from Telegram!\n\n❗️This code can be used to log in to your Telegram account. We never ask it for anything else.\n\nIf you didn't request this code by trying to log in on another device, simply ignore this message.", "content_html": "", "is_deleted": false, "reply_to_message_id": "", "attachment_ids": [], "attachment_count": 0, "message_link": "", "_raw": {"message_id": 1624, "timestamp": "2025-10-26T04:42:34+00:00Z", "author": {"id": 777000, "username": null, "display_name": "Telegram"}, "content": "Login code: 46824. Do not give this code to anyone, even if they say they are from Telegram!\n\n❗️This code can be used to log in to your Telegram account. We never ask it for anything else.\n\nIf you didn't request this code by trying to log in on another device, simply ignore this message.", "reply_to_message_id": null, "attachments": [], "message_link": ""}, "children": []}, {"message_id": "1622", "message_timestamp": "2025-10-26 07:03:32", "received_at": "2025-10-26 07:03:32", "author_id": "777000", "author_username": "", "author_display": "Telegram", "content_text": "Login code: 16910. Do not give this code to anyone, even if they say they are from Telegram!\n\n❗️This code can be used to log in to your Telegram account. We never ask it for anything else.\n\nIf you didn't request this code by trying to log in on another device, simply ignore this message.", "content_html": "", "is_deleted": false, "reply_to_message_id": "", "attachment_ids": [], "attachment_count": 0, "message_link": "", "_raw": {"message_id": 1622, "timestamp": "2025-10-26T01:14:33+00:00Z", "author": {"id": 777000, "username": null, "display_name": "Telegram"}, "content": "Login code: 16910. Do not give this code to anyone, even if they say they are from Telegram!\n\n❗️This code can be used to log in to your Telegram account. We never ask it for anything else.\n\nIf you didn't request this code by trying to log in on another device, simply ignore this message.", "reply_to_message_id": null, "attachments": [], "message_link": ""}, "children": []}, {"message_id": "1621", "message_timestamp": "2025-10-26 07:03:32", "received_at": "2025-10-26 07:03:32", "author_id": "777000", "author_username": "", "author_display": "Telegram", "content_text": "Login code: 39742. Do not give this code to anyone, even if they say they are from Telegram!\n\n❗️This code can be used to log in to your Telegram account. We never ask it for anything else.\n\nIf you didn't request this code by trying to log in on another device, simply ignore this message.", "content_html": "", "is_deleted": false, "reply_to_message_id": "", "attachment_ids": [], "attachment_count": 0, "message_link": "", "_raw": {"message_id": 1621, "timestamp": "2025-10-25T00:15:51+00:00Z", "author": {"id": 777000, "username": null, "display_name": "Telegram"}, "content": "Login code: 39742. Do not give this code to anyone, even if they say they are from Telegram!\n\n❗️This code can be used to log in to your Telegram account. We never ask it for anything else.\n\nIf you didn't request this code by trying to log in on another device, simply ignore this message.", "reply_to_message_id": null, "attachments": [], "message_link": ""}, "children": []}], "media_index": {}}</script>
+  <script>
+  const data = JSON.parse(document.getElementById('export-data').textContent);
+  const v = document.getElementById('viewer');
+  const msgs = data.messages;
+  msgs.sort((a,b)=> new Date(a.message_timestamp) - new Date(b.message_timestamp));
+  for(const m of msgs){
+    const d = document.createElement('div');
+    d.className='msg';
+    d.innerHTML = `<strong>${m.author_display}</strong> <small>${m.message_timestamp}</small><div>${m.content_text.replace(/
+/g,'<br/>')}</div>`;
+    v.appendChild(d);
+  }
+  </script>
+</body>
+</html>

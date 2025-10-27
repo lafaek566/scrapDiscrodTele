@@ -1,0 +1,27 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Export Viewer</title>
+  <style>body{font-family:Inter,Arial,Helvetica,sans-serif;padding:18px;} .msg{border-bottom:1px solid #eee;padding:8px 0}</style>
+</head>
+<body>
+  <h1>Export Viewer</h1>
+  <div id="viewer"></div>
+  <script id="export-data" type="application/json">{"export_meta": {"export_id": "export_1761441425", "platform": "telegram", "space_id": "777000", "space_name": "777000", "sub_group_id": "777000", "sub_group_name": "777000", "topic_or_subgroup_name": "777000", "start_date": "", "end_date": "", "generated_at": "2025-10-26T08:17:05.077074Z", "total_messages": 0, "live_mtproto": true}, "messages": [], "media_index": {}}</script>
+  <script>
+  const data = JSON.parse(document.getElementById('export-data').textContent);
+  const v = document.getElementById('viewer');
+  const msgs = data.messages;
+  msgs.sort((a,b)=> new Date(a.message_timestamp) - new Date(b.message_timestamp));
+  for(const m of msgs){
+    const d = document.createElement('div');
+    d.className='msg';
+    d.innerHTML = `<strong>${m.author_display}</strong> <small>${m.message_timestamp}</small><div>${m.content_text.replace(/
+/g,'<br/>')}</div>`;
+    v.appendChild(d);
+  }
+  </script>
+</body>
+</html>

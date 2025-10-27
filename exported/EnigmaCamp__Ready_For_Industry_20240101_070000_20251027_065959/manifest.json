@@ -1,0 +1,25 @@
+{
+  "export_meta": {
+    "export_id": "export_1761441076",
+    "platform": "telegram",
+    "space_id": "1283100993",
+    "space_name": "[EnigmaCamp] Ready For Industry",
+    "sub_group_id": "1283100993",
+    "sub_group_name": "[EnigmaCamp] Ready For Industry",
+    "topic_or_subgroup_name": "[EnigmaCamp] Ready For Industry",
+    "start_date": "2024-01-01 00:00:00",
+    "end_date": "2025-10-26 23:59:59",
+    "generated_at": "2025-10-26T08:11:16.481997Z",
+    "total_messages": 0,
+    "live_mtproto": true
+  },
+  "files": [
+    "exported/EnigmaCamp__Ready_For_Industry_20240101_070000_20251027_065959/EnigmaCamp__Ready_For_Industry_20240101_070000_20251027_065959.csv",
+    "exported/EnigmaCamp__Ready_For_Industry_20240101_070000_20251027_065959.zip"
+  ],
+  "media_index": {},
+  "validation_status": {
+    "ok": true,
+    "errors": []
+  }
+}

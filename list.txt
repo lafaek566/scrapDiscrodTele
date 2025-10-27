@@ -1,0 +1,4 @@
+python3 tools/list_dialogs.py
+
+cp telegram_mtproto_session.session telegram_mtproto_tool.session
+TELETHON_SESSION=telegram_mtproto_tool python3 tools/list_dialogs.py

@@ -1,0 +1,27 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Export Viewer</title>
+  <style>body{font-family:Inter,Arial,Helvetica,sans-serif;padding:18px;} .msg{border-bottom:1px solid #eee;padding:8px 0}</style>
+</head>
+<body>
+  <h1>Export Viewer</h1>
+  <div id="viewer"></div>
+  <script id="export-data" type="application/json">{"export_meta": {"export_id": "export_1761441339", "platform": "telegram", "space_id": "6305919301", "space_name": "widyklau", "sub_group_id": "6305919301", "sub_group_name": "widyklau", "topic_or_subgroup_name": "widyklau", "start_date": "2025-10-19 00:00:00", "end_date": "2025-10-26 22:14:42", "generated_at": "2025-10-26T08:15:39.090771Z", "total_messages": 0, "live_mtproto": true}, "messages": [], "media_index": {}}</script>
+  <script>
+  const data = JSON.parse(document.getElementById('export-data').textContent);
+  const v = document.getElementById('viewer');
+  const msgs = data.messages;
+  msgs.sort((a,b)=> new Date(a.message_timestamp) - new Date(b.message_timestamp));
+  for(const m of msgs){
+    const d = document.createElement('div');
+    d.className='msg';
+    d.innerHTML = `<strong>${m.author_display}</strong> <small>${m.message_timestamp}</small><div>${m.content_text.replace(/
+/g,'<br/>')}</div>`;
+    v.appendChild(d);
+  }
+  </script>
+</body>
+</html>

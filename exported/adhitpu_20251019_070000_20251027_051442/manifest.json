@@ -1,0 +1,26 @@
+{
+  "export_meta": {
+    "export_id": "export_1761441388",
+    "platform": "telegram",
+    "space_id": "6507380750",
+    "space_name": "adhitpu",
+    "sub_group_id": "6507380750",
+    "sub_group_name": "adhitpu",
+    "topic_or_subgroup_name": "adhitpu",
+    "start_date": "2025-10-19 00:00:00",
+    "end_date": "2025-10-26 22:14:42",
+    "generated_at": "2025-10-26T08:16:28.776386Z",
+    "total_messages": 1,
+    "live_mtproto": true
+  },
+  "files": [
+    "exported/adhitpu_20251019_070000_20251027_051442/adhitpu_20251019_070000_20251027_051442.csv",
+    "exported/adhitpu_20251019_070000_20251027_051442/adhitpu_20251019_070000_20251027_051442.html",
+    "exported/adhitpu_20251019_070000_20251027_051442.zip"
+  ],
+  "media_index": {},
+  "validation_status": {
+    "ok": true,
+    "errors": []
+  }
+}

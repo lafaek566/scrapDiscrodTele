@@ -1,0 +1,25 @@
+{
+  "export_meta": {
+    "export_id": "export_1761440208",
+    "platform": "discord",
+    "space_id": "1431134839314055279",
+    "space_name": "el's server",
+    "sub_group_id": "1431134839314055279:1431134840018702378",
+    "sub_group_name": "general",
+    "topic_or_subgroup_name": "general",
+    "start_date": "2025-10-19 00:00:00",
+    "end_date": "2025-10-26 21:56:31",
+    "generated_at": "2025-10-26T07:56:49.535285Z",
+    "total_messages": 0,
+    "live_mtproto": false
+  },
+  "files": [
+    "exported/general_20251019_070000_20251027_045631/general_20251019_070000_20251027_045631.csv",
+    "exported/general_20251019_070000_20251027_045631.zip"
+  ],
+  "media_index": {},
+  "validation_status": {
+    "ok": true,
+    "errors": []
+  }
+}

@@ -1,0 +1,27 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Export Viewer</title>
+  <style>body{font-family:Inter,Arial,Helvetica,sans-serif;padding:18px;} .msg{border-bottom:1px solid #eee;padding:8px 0}</style>
+</head>
+<body>
+  <h1>Export Viewer</h1>
+  <div id="viewer"></div>
+  <script id="export-data" type="application/json">{"export_meta": {"export_id": "export_1761441388", "platform": "telegram", "space_id": "6507380750", "space_name": "adhitpu", "sub_group_id": "6507380750", "sub_group_name": "adhitpu", "topic_or_subgroup_name": "adhitpu", "start_date": "2025-10-19 00:00:00", "end_date": "2025-10-26 22:14:42", "generated_at": "2025-10-26T08:16:28.776386Z", "total_messages": 1, "live_mtproto": true}, "messages": [{"message_id": "1623", "message_timestamp": "2025-10-26 08:16:28", "received_at": "2025-10-26 08:16:28", "author_id": "6174506736", "author_username": "el4593", "author_display": "El", "content_text": "p", "content_html": "", "is_deleted": false, "reply_to_message_id": "", "attachment_ids": [], "attachment_count": 0, "message_link": "", "_raw": {"message_id": 1623, "timestamp": "2025-10-26T03:42:23+00:00Z", "author": {"id": 6174506736, "username": "el4593", "display_name": "El"}, "content": "p", "reply_to_message_id": null, "attachments": [], "message_link": ""}, "children": []}], "media_index": {}}</script>
+  <script>
+  const data = JSON.parse(document.getElementById('export-data').textContent);
+  const v = document.getElementById('viewer');
+  const msgs = data.messages;
+  msgs.sort((a,b)=> new Date(a.message_timestamp) - new Date(b.message_timestamp));
+  for(const m of msgs){
+    const d = document.createElement('div');
+    d.className='msg';
+    d.innerHTML = `<strong>${m.author_display}</strong> <small>${m.message_timestamp}</small><div>${m.content_text.replace(/
+/g,'<br/>')}</div>`;
+    v.appendChild(d);
+  }
+  </script>
+</body>
+</html>

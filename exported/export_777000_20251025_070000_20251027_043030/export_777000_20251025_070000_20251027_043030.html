@@ -1,0 +1,27 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Export Viewer</title>
+  <style>body{font-family:Inter,Arial,Helvetica,sans-serif;padding:18px;} .msg{border-bottom:1px solid #eee;padding:8px 0}</style>
+</head>
+<body>
+  <h1>Export Viewer</h1>
+  <div id="viewer"></div>
+  <script id="export-data" type="application/json">{"export_meta": {"export_id": "export_1761438692", "platform": "telegram", "space_id": null, "space_name": "", "sub_group_id": "777000", "sub_group_name": "export_777000", "topic_or_subgroup_name": "export_777000", "start_date": "2025-10-25 00:00:00", "end_date": "2025-10-26 21:30:30", "generated_at": "2025-10-26T07:31:32.799959Z", "total_messages": 3, "live_mtproto": false}, "messages": [{"message_id": "1001", "message_timestamp": "2025-10-24 14:32:32", "received_at": "2025-10-24 14:32:32", "author_id": "1", "author_username": "alice", "author_display": "Alice", "content_text": "Halo tim, riset update.", "content_html": "", "is_deleted": false, "reply_to_message_id": "", "attachment_ids": [], "attachment_count": 0, "message_link": "", "_raw": {"message_id": 1001, "timestamp": "2025-10-24T07:32:32.798321Z", "author": {"id": 1, "username": "alice", "display_name": "Alice"}, "content": "Halo tim, riset update.", "reply_to_message_id": null, "attachments": []}, "children": ["1002", "1003"]}, {"message_id": "1002", "message_timestamp": "2025-10-24 14:33:32", "received_at": "2025-10-24 14:33:32", "author_id": "2", "author_username": "", "author_display": "Bot", "content_text": "Auto-notif: data processed.", "content_html": "", "is_deleted": false, "reply_to_message_id": "1001", "attachment_ids": ["m_1"], "attachment_count": 1, "message_link": "", "_raw": {"message_id": 1002, "timestamp": "2025-10-24T07:33:32.798321Z", "author": {"id": 2, "username": null, "display_name": "Bot"}, "content": "Auto-notif: data processed.", "reply_to_message_id": 1001, "attachments": [{"id": "m_1"}]}, "children": []}, {"message_id": "1003", "message_timestamp": "2025-10-24 14:34:32", "received_at": "2025-10-24 14:34:32", "author_id": "3", "author_username": "carol", "author_display": "Carol", "content_text": "Thanks @alice\nNoted.", "content_html": "", "is_deleted": false, "reply_to_message_id": "1001", "attachment_ids": [], "attachment_count": 0, "message_link": "", "_raw": {"message_id": 1003, "timestamp": "2025-10-24T07:34:32.798321Z", "author": {"id": 3, "username": "carol", "display_name": "Carol"}, "content": "Thanks @alice\nNoted.", "reply_to_message_id": 1001, "attachments": []}, "children": []}], "media_index": {"m_1": {"original_name": "m_1.bin", "downloaded_name": "m_1.bin", "mime_type": "application/octet-stream", "size_bytes": 13, "local_path": "media/m_1.bin"}}}</script>
+  <script>
+  const data = JSON.parse(document.getElementById('export-data').textContent);
+  const v = document.getElementById('viewer');
+  const msgs = data.messages;
+  msgs.sort((a,b)=> new Date(a.message_timestamp) - new Date(b.message_timestamp));
+  for(const m of msgs){
+    const d = document.createElement('div');
+    d.className='msg';
+    d.innerHTML = `<strong>${m.author_display}</strong> <small>${m.message_timestamp}</small><div>${m.content_text.replace(/
+/g,'<br/>')}</div>`;
+    v.appendChild(d);
+  }
+  </script>
+</body>
+</html>

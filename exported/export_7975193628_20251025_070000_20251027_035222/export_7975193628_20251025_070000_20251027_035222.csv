@@ -1,0 +1,5 @@
+export_id,platform,chat_type,space_id,space_name,topic_or_subgroup_name,message_id,reply_to_message_id,author_id,author_username,author_display,content_text,attachment_ids,attachment_count,attachment_filenames,received_at,message_link
+export_1761436417,telegram,,,,export_7975193628,1001,,1,alice,Alice,"Halo tim, riset update.",[],0,[],2025-10-24 13:54:37,
+export_1761436417,telegram,,,,export_7975193628,1002,1001,2,-,Bot,Auto-notif: data processed.,"[""m_1""]",1,[],2025-10-24 13:55:37,
+export_1761436417,telegram,,,,export_7975193628,1003,1001,3,carol,Carol,"Thanks @alice
+Noted.",[],0,[],2025-10-24 13:56:37,

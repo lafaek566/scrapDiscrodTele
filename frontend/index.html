@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Export Chat Tool (frontend/)</title>
+    <link rel="stylesheet" href="script.css" />
+  </head>
+  <body>
+    <div class="row">
+      <h2>Export Chat Tool (Local)</h2>
+      <label
+        >Platform
+        <select id="platform">
+          <option value="telegram">Telegram</option>
+          <option value="discord">Discord</option>
+        </select>
+      </label>
+
+      <label
+        >Group / Space
+        <select id="space"></select>
+      </label>
+
+      <label
+        >Sub-Group / Topic
+        <select id="subgroup"></select>
+      </label>
+
+      <label
+        >Start Date (YYYY-MM-DD HH:MM:SS)
+        <input id="start" placeholder="2025-10-20 00:00:00" />
+      </label>
+      <label>
+        Auto range
+        <select id="auto_range">
+          <option value="">-- choose --</option>
+          <option value="24h">Last 24 hours</option>
+          <option value="7d" selected>Last 7 days</option>
+          <option value="30d">Last 30 days</option>
+          <option value="this_month">This month</option>
+          <option value="all">All time (leave empty)</option>
+        </select>
+      </label>
+      <label
+        >End Date (YYYY-MM-DD HH:MM:SS)
+        <input id="end" placeholder="2025-10-21 12:00:00" />
+      </label>
+
+      <label
+        >Formats <input type="checkbox" id="fmt_csv" checked /> CSV
+        <input type="checkbox" id="fmt_html" /> HTML
+      </label>
+
+      <label>
+        <input type="checkbox" id="force_mtproto" /> Use full-history (MTProto)
+      </label>
+
+      <button id="export">Export Chat</button>
+
+      <div id="log">Status: idle</div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

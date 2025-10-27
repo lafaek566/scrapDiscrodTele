@@ -1,0 +1,26 @@
+{
+  "export_meta": {
+    "export_id": "export_1761441339",
+    "platform": "telegram",
+    "space_id": "6305919301",
+    "space_name": "widyklau",
+    "sub_group_id": "6305919301",
+    "sub_group_name": "widyklau",
+    "topic_or_subgroup_name": "widyklau",
+    "start_date": "2025-10-19 00:00:00",
+    "end_date": "2025-10-26 22:14:42",
+    "generated_at": "2025-10-26T08:15:39.090771Z",
+    "total_messages": 0,
+    "live_mtproto": true
+  },
+  "files": [
+    "exported/widyklau_20251019_070000_20251027_051442/widyklau_20251019_070000_20251027_051442.csv",
+    "exported/widyklau_20251019_070000_20251027_051442/widyklau_20251019_070000_20251027_051442.html",
+    "exported/widyklau_20251019_070000_20251027_051442.zip"
+  ],
+  "media_index": {},
+  "validation_status": {
+    "ok": true,
+    "errors": []
+  }
+}

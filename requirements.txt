@@ -1,0 +1,8 @@
+
+Flask>=2.0
+python-dateutil
+python-dotenv
+requests
+pytest
+python-telegram-bot
+telethon
